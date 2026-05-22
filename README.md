@@ -1,5 +1,7 @@
 # JAX-RS-Service-Template
 
+Für eine Übungsaufgabe siehe [UEBUNG.md](UEBUNG.md).
+
 ## Schritt 1: Geschäftsobjekte definieren
 
 Im Package `entity` werden die Geschäftsobjekte und Nachrichtendatentypen als einfache
