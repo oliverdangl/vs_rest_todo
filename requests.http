@@ -1,27 +1,38 @@
-### Aufgabe hinzufügen
+### Aufgabe 1 hinzufügen
 POST http://localhost:8080/api/tasks
 Content-Type: application/json
 Accept: application/json
 
 { "description": "VS Abgabe herzeigen." }
 
+### Aufgabe 2 hinzufügen
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{ "description": "VS lernen." }
+
 ### Alle Aufgaben anzeigen
 GET http://localhost:8080/api/tasks
 Accept: application/json
 
-### Eine Aufgabe anzeigen
-GET http://localhost:8080/api/tasks/1
-Accept: application/json
-
-### Aufgabe erledigen
+### Aufgabe 1 erledigen
 PUT http://localhost:8080/api/tasks/1
 Content-Type: application/json
 Accept: application/json
 
 { "description": "VS Abgabe herzeigen.", "done": true }
 
+### Alle Aufgaben anzeigen
+GET http://localhost:8080/api/tasks
+Accept: application/json
+
 ### Aufgabe löschen
-DELETE http://localhost:8080/api/tasks/1
+DELETE http://localhost:8080/api/tasks/2
+Accept: application/json
+
+### Aufgabe 2 anzeigen
+GET http://localhost:8080/api/tasks
 Accept: application/json
 
 ### Fehlerfall: nicht vorhandene Aufgabe (erwartet 404)
