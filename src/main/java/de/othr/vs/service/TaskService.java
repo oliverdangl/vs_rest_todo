@@ -9,34 +9,37 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
-
+// Alle Methoden unter /tasks
 @Path("tasks")
 @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
 @Consumes({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
+
+
 public class TaskService {
 
-    // static, da Jersey pro Request eine NEUE Instanz dieser Klasse erzeugt.
-    // Instanzattribute wären bei jedem Request wieder leer!
     private static final Map<Integer, Task> tasks = new ConcurrentHashMap<>();
     private static final AtomicInteger nextId = new AtomicInteger(1);
     private static final Object monitor = new Object();
 
-    // POST /api/tasks  (vorher: addTask)
+
+    // POST /api/tasks
     @POST
     public Task create(Task neu) {
         Task task = new Task();
-        task.setId(nextId.getAndIncrement());   // atomar, kein synchronized nötig
+        task.setId(nextId.getAndIncrement());
         task.setDescription(neu.getDescription());
         task.setDone(false);
         tasks.put(task.getId(), task);
         return task;
     }
 
-    // GET /api/tasks  (vorher: listTasks)
+
+    // GET /api/tasks
     @GET
     public List<Task> readAll() {
         return new ArrayList<>(tasks.values());
     }
+
 
     // GET /api/tasks/{id}
     @GET
@@ -49,8 +52,8 @@ public class TaskService {
         return task;
     }
 
-    // PUT /api/tasks/{id}  (vorher: completeTask)
-    // Body z. B.: { "description": "Folien lernen", "done": true }
+
+    // PUT /api/tasks/{id}
     @PUT
     @Path("{id}")
     public Task update(@PathParam("id") int id, Task neu) {
@@ -67,7 +70,8 @@ public class TaskService {
         }
     }
 
-    // DELETE /api/tasks/{id}  (vorher: deleteTask)
+
+    // DELETE /api/tasks/{id}
     @DELETE
     @Path("{id}")
     public Task delete(@PathParam("id") int id) {

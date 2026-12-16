@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.net.URI;
 
 public class Main {
-
+    // localhost:8080/api/tasks
     public static final String BASE_URI = "http://0.0.0.0:8080/api";
 
     public static HttpServer startServer() {

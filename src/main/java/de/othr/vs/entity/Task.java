@@ -4,7 +4,7 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
-// Geschäftsobjekt "Aufgabe" (entspricht der message Task aus der .proto-Datei)
+// Geschäftsobjekt "Task"
 @XmlRootElement
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Task {
@@ -13,7 +13,7 @@ public class Task {
     private String description;
     private boolean done;
 
-    // Konstruktor ohne Parameter (wird für XML/JSON-Deserialisierung benötigt)
+    // Konstruktor
     public Task() {}
 
     public int getId() {
